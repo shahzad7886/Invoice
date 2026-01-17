@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Areeba Medics Invoice Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f8; padding: 20px; }
+    .container { max-width: 800px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; }
+    h1 { color: #2e7d32; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    table, th, td { border: 1px solid #ccc; }
+    th, td { padding: 10px; text-align: center; }
+    input { width: 100%; padding: 8px; }
+    .total { text-align: right; margin-top: 20px; font-size: 18px; }
+    button { background: #2e7d32; color: white; padding: 10px 15px; border: none; cursor: pointer; border-radius: 4px; }
+    button:hover { background: #1b5e20; }
+  </style>
+</head>
+<body>
+  <div class="container" id="invoice">
+    <h1>AREEBA MEDICS</h1>
+    <p><strong>Invoice Generator (Daily / Monthly Salary)</strong></p>
+
+    <label>Description</label>
+    <input id="desc" value="Patient care day duty" />
+
+    <table>
+      <thead>
+        <tr>
+          <th>Rate (PKR)</th>
+          <th>Days / Months</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><input type="number" id="rate" value="1333" /></td>
+          <td><input type="number" id="days" value="1" /></td>
+          <td id="amount">0</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="total">
+      <p>Sub Total: PKR <span id="subtotal">0</span></p>
+      <p><strong>Total: PKR <span id="total">0</span></strong></p>
+    </div>
+
+    <button onclick="calculate()">Calculate</button>
+    <button onclick="downloadPDF()">Download PDF</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    function calculate() {
+      const rate = document.getElementById('rate').value;
+      const days = document.getElementById('days').value;
+      const amount = rate * days;
+      document.getElementById('amount').innerText = amount;
+      document.getElementById('subtotal').innerText = amount;
+      document.getElementById('total').innerText = amount;
+    }
+
+    function downloadPDF() {
+      const element = document.getElementById('invoice');
+      html2pdf().from(element).save('Areeba_Medics_Invoice.pdf');
+    }
+  </script>
+</body>
+</html>
